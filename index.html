@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hridoy Variation & Mix</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent: #10b981;
+            --border: #e2e8f0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            padding: 20px;
+        }
+
+        .premium-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-name {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -1px;
+            color: var(--text-main);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 8px;
+            margin-bottom: 25px;
+        }
+
+        .input-wrapper {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        input[type="email"] {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn-next:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-generate {
+            background: var(--text-main);
+            color: white;
+        }
+
+        .btn-generate:hover {
+            background: #000;
+        }
+
+        .output-view {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        textarea {
+            width: 100%;
+            height: 300px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            resize: none;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+            line-height: 1.6;
+        }
+
+        .result-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn-copy { background: #f1f5f9; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-download { background: var(--accent); color: white; }
+
+        .stat-bar {
+            background: #f8fafc;
+            border: 1px dashed var(--border);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .count-tag {
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="premium-card">
+        <!-- Input Section -->
+        <div id="inputSection">
+            <div class="brand-header">
+                <span class="brand-name">Hridoy</span>
+                <h1>Variation & Mix</h1>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <label style="margin: 0; font-size: 18px;" id="emailLabel">Email 1</label>
+                <span class="count-tag" id="storedCount">Added: 0</span>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="email" id="emailInput" placeholder="Enter base email here..." spellcheck="false" autocomplete="off">
+            </div>
+
+            <div class="btn-stack">
+                <button class="btn-next" onclick="addMore()">Add More</button>
+                <button class="btn-generate" onclick="finishAndGenerate()">Finalize & Mix All</button>
+            </div>
+            <p class="subtitle" style="margin-top: 20px; font-size: 12px;">Mixes 2,000 variations per unit in 10x10 sequence</p>
+        </div>
+
+        <!-- Output Section -->
+        <div id="outputSection" class="output-view">
+            <div class="brand-header">
+                <span class="brand-name">Hridoy</span>
+                <h1>Mixed Results</h1>
+            </div>
+            
+            <textarea id="outputBox" readonly></textarea>
+
+            <div class="result-actions">
+                <button class="btn-copy" onclick="copyToClipboard()">Copy All</button>
+                <button class="btn-download" onclick="downloadTxt()">Download .txt</button>
+            </div>
+            
+            <div class="stat-bar">
+                <span id="totalStat">Total: 0 variations</span>
+                <span style="cursor:pointer; color: var(--primary); font-weight:600;" onclick="location.reload()">Reset Tools</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let emails = [];
+    let currentEmailIdx = 1;
+
+    // Logic: Case Variation Generator (Binary Mapping)
+    function generateVariations(email, count) {
+        let [user, domain] = email.split('@');
+        let variations = [];
+        let indices = [];
+
+        for(let i=0; i<user.length; i++) {
+            if(/[a-zA-Z]/.test(user[i])) indices.push(i);
+        }
+
+        let maxCombos = Math.pow(2, indices.length);
+        
+        for (let i = 0; i < count; i++) {
+            let chars = user.toLowerCase().split('');
+            let binaryMap = i % maxCombos; 
+
+            for (let b = 0; b < indices.length; b++) {
+                if ((binaryMap >> b) & 1) {
+                    chars[indices[b]] = chars[indices[b]].toUpperCase();
+                }
+            }
+            variations.push(chars.join('') + '@' + domain);
+        }
+        return variations;
+    }
+
+    function addMore() {
+        const input = document.getElementById('emailInput');
+        const val = input.value.trim();
+
+        if (!val || !val.includes('@')) {
+            input.style.borderColor = "#ef4444";
+            setTimeout(() => input.style.borderColor = "var(--border)", 1500);
+            return;
+        }
+
+        emails.push(val);
+        currentEmailIdx++;
+        
+        input.value = "";
+        document.getElementById('emailLabel').innerText = `Email ${currentEmailIdx}`;
+        document.getElementById('storedCount').innerText = `Added: ${emails.length}`;
+        input.focus();
+    }
+
+    function finishAndGenerate() {
+        const input = document.getElementById('emailInput');
+        const val = input.value.trim();
+
+        if (val && val.includes('@')) {
+            emails.push(val);
+        }
+
+        if (emails.length === 0) {
+            alert("Please enter at least one email.");
+            return;
+        }
+
+        // 1. Create 2000 variations for each input
+        let dataSets = emails.map(email => generateVariations(email, 2000));
+
+        // 2. Mix 10-by-10 Round Robin
+        let finalResult = [];
+        const batchSize = 10;
+        const totalPerUnit = 2000;
+        const totalBatches = totalPerUnit / batchSize;
+
+        for (let b = 0; b < totalBatches; b++) {
+            for (let d = 0; d < dataSets.length; d++) {
+                let start = b * batchSize;
+                let batch = dataSets[d].slice(start, start + batchSize);
+                finalResult = finalResult.concat(batch);
+            }
+        }
+
+        // Show Output
+        document.getElementById('inputSection').style.display = 'none';
+        document.getElementById('outputSection').style.display = 'block';
+        
+        const outputBox = document.getElementById('outputBox');
+        outputBox.value = finalResult.join('\n');
+        document.getElementById('totalStat').innerText = `Total: ${finalResult.length.toLocaleString()}`;
+    }
+
+    function copyToClipboard() {
+        const box = document.getElementById("outputBox");
+        box.select();
+        navigator.clipboard.writeText(box.value);
+        const btn = document.querySelector('.btn-copy');
+        btn.innerText = "✓ Copied";
+        setTimeout(() => btn.innerText = "Copy All", 2000);
+    }
+
+    function downloadTxt() {
+        const text = document.getElementById("outputBox").value;
+        const blob = new Blob([text], { type: 'text/plain' });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `Hridoy_Mixed_Emails_${Date.now()}.txt`;
+        a.click();
+    }
+</script>
+
+</body>
+</html>
